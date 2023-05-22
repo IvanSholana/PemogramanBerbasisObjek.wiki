@@ -95,3 +95,16 @@ public class RekapNilai {
 }
 `````` 
 Pada kode program di atas terdapat 2 `getter` yaitu `TampilkanData` dan `AmbilNilai`, masing-masing `getter` mempunyai aturannya masing-masing, yaitu mengambil kedua nilai atribut dan mengambil nilai atribut nilai saja. Sehingga pemanggilan nilai di luar kedua aturan tersebut akan menghasilkan error atau tidak dapat dilakukan.
+
+# LATIHAN
+1.	Gunakan studi kasus pada modul minggu lalu
+2.	Tambahkan atribut “nama” dan “pin” pada class tabungan
+3.	Sertakan metode setter dan getter yang sesuai untuk seluruh atribut
+4.	Buat method “gantiPin” pada class tabungan yang akan mengganti pin lama dengan pin baru. Method ini menerima dua parameter yakni “pinLama” dan “pinBaru”. 
+5. Buat skenario seperti dibawah ini:
+      -	Buat objek Tabungan1 dengan nama "John Doe", saldo awal 10.000, dan pin 1234.
+      -	Tampilkan informasi objek Tabungan1.
+      -	Lakukan transfer sebesar 5.000 ke objek Tujuan1 dengan nama "Jane Smith" dan pin 5678.
+      -	Tampilkan informasi objek Tabungan1 setelah transfer.
+      -	Ganti pin objek Tabungan1 dengan pin lama 1234 dan pin baru 9999.
+      -	Tampilkan informasi objek Tabungan1 setelah pergantian pin.
