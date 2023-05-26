@@ -96,6 +96,97 @@ public class RekapNilai {
 `````` 
 Pada kode program di atas terdapat 2 `getter` yaitu `TampilkanData` dan `AmbilNilai`, masing-masing `getter` mempunyai aturannya masing-masing, yaitu mengambil kedua nilai atribut dan mengambil nilai atribut nilai saja. Sehingga pemanggilan nilai di luar kedua aturan tersebut akan menghasilkan error atau tidak dapat dilakukan.
 
+# JAWABAN SOAL TUGAS 6
+```Java
+package PERTEMUAN_4;
+
+import java.util.Scanner;
+
+class Tabungan{
+    private int saldo;
+    private String Nama_Nasabah;
+    Tabungan(int saldo){
+        this.saldo = saldo;
+    }
+    Tabungan(int saldo,String Nama_Nasabah){
+        this.saldo = saldo;
+        this.Nama_Nasabah = Nama_Nasabah;
+    }
+    public void simpanUang(int jumlah){
+        System.out.println("Jumlah Uang Yang Disimpan : " + jumlah);
+        this.saldo += jumlah;
+    }
+    public int getSaldo(){
+        return saldo;
+    }
+
+    public boolean ambilUang(int jumlah){
+        if(this.saldo >= jumlah){
+            this.saldo -= jumlah;
+            return true;
+        }else {
+            return false;
+        }
+    }
+    public void ambilUangShow(int jumlah){
+        if(ambilUang(jumlah)){
+            System.out.println("Jumlah Uang Yang Diambil " + jumlah + " Ok");
+        }else{
+            System.out.println("Jumlah Uang Yang Diambil " + jumlah + " gagal");
+        }
+    }
+    // TRANSFER
+    public boolean Transfer(Tabungan nasabah_tujuan, int jumlah){
+        if(this.saldo >= jumlah){
+            this.saldo -= jumlah;
+            nasabah_tujuan.simpanUang(jumlah);
+            return true;
+        }else{
+            return false;
+        }
+    }
+    public void TransferUang(Tabungan nasabah_tujuan, int jumlah){
+        if(Transfer(nasabah_tujuan,jumlah)){
+            System.out.println("Jumlah Uang Yang ditransfer " + jumlah + " Ok");
+        }else{
+            System.out.println("Jumlah Uang Yang ditransfer " + jumlah + " gagal");
+        }
+    }
+}
+
+public class Tugas6 {
+    public static void main(String[] args) {
+        Tabungan nasabah_1 = new Tabungan(50000);
+        Tabungan nasabah_2 = new Tabungan(5000,"Andi");
+
+        // LIHAT SALDO (GETTER)
+        System.out.println(nasabah_1.getSaldo());
+
+        // SIMPAN UANG (SETTER)
+        nasabah_1.simpanUang(100000);
+
+        // LIHAT SALDO (GETTER)
+        System.out.println(nasabah_1.getSaldo());
+
+        // AMBIL UANG
+        Scanner inputan = new Scanner(System.in);
+        int uang = inputan.nextInt(); // INPUT JUMLAH UANG YANG DIAMBIL
+
+        nasabah_1.ambilUangShow(uang);
+
+        System.out.println("saldo sekarang : " +  nasabah_1.getSaldo());
+
+        // TRANSFER
+        System.out.println("saldo nasabah 2 uang sebelum transfer : "  + nasabah_2.getSaldo());
+        System.out.println("saldo nasabah 1 uang sebelum transfer : "  + nasabah_1.getSaldo());
+        nasabah_1.TransferUang(nasabah_2,100000);
+        System.out.println("saldo nasabah 2 uang sesudah transfer : "  + nasabah_2.getSaldo());
+        System.out.println("saldo nasabah 1 uang sesudah transfer : "  + nasabah_1.getSaldo());
+    }
+}
+
+```
+
 # LATIHAN
 1.	Gunakan studi kasus pada modul minggu lalu
 2.	Tambahkan atribut “nama” dan “pin” pada class tabungan
